@@ -4,6 +4,8 @@ Newest first. Work in progress collects under Unreleased until the next release.
 
 ## Unreleased
 
+- The command line now warns on stderr about content the reader left out. `--info` lists the same messages in `lost`.
+
 - **Fixed: ODT paragraph direction.** Right-to-left source paragraphs keep their writing direction in ODT, and ODT paragraphs with that writing mode are read back with `dir="rtl"`. Contributed by [@Alind1007](https://github.com/Alind1007) in [#32](https://github.com/crisptech/bookport/pull/32).
 - **Command line:** use `--pictures` to save linked pictures beside text output. Without it, bookport warns once when the text includes local picture links. Contributed by [@Alind1007](https://github.com/Alind1007) in [#30](https://github.com/crisptech/bookport/pull/30).
 - **Fixed: RTF lists, in both directions.** A list saved by Word (a `\ls` paragraph with its `\listtext` marker) is read as a `<ul>`/`<ol>` of `<li>` items instead of paragraphs starting with a bullet character, deeper `\ilvl` levels nest, and a book's lists are written with a `\listtable` and `\ls` so RTF to RTF keeps them: the number format (1., a., i.) and an `<ol start>` are kept both ways, an item made of paragraphs or holding a table stays one item, Word's order (the `\listtext` group before the item's own `\pard`) is read, and a list in a table cell, a marker with no list, and Word's numbered headings keep their numbers as text in front of the paragraph as before. A list RTF numbering can't show as the book has it (an `<li value>`, a start below 1, letters past z, a tenth level) is written with text markers, as before. Contributed by [@dongheun89](https://github.com/dongheun89) in [#24](https://github.com/crisptech/bookport/pull/24).

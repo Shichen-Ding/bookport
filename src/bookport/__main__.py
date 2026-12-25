@@ -67,6 +67,7 @@ def main(argv=None) -> int:
                 "series": md.series, "series_index": md.series_index, "description": md.description,
                 "documents": len(book.spine), "images": len(book.images()), "cover": book.cover,
                 "words": book.word_count(),
+                "lost": book.lost,
                 "toc": [{"depth": d, "title": e.title, "href": e.href} for d, e in book.toc_walk()],
             }, indent=1, ensure_ascii=False))
             if not a.output:
@@ -88,6 +89,8 @@ def main(argv=None) -> int:
             count = picture_links.get()
         finally:
             picture_links.reset(token)
+        for message in book.lost:
+            print(f"bookport: warning: {message}", file=sys.stderr)
         if count:
             noun = "link" if count == 1 else "links"
             print(f"bookport: warning: wrote {count} picture {noun} without saving the pictures. "
