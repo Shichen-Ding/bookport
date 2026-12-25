@@ -4,6 +4,8 @@ Newest first. Work in progress collects under Unreleased until the next release.
 
 ## Unreleased
 
+- The command line now warns on stderr about content the reader left out. `--info` lists the same messages in `lost`.
+
 - **Fixed: ODT paragraph direction.** Right-to-left source paragraphs keep their writing direction in ODT, and ODT paragraphs with that writing mode are read back with `dir="rtl"`. Contributed by [@Alind1007](https://github.com/Alind1007) in [#32](https://github.com/crisptech/bookport/pull/32).
 - **Command line:** use `--pictures` to save linked pictures beside text output. Without it, bookport warns once when the text includes local picture links. Contributed by [@Alind1007](https://github.com/Alind1007) in [#30](https://github.com/crisptech/bookport/pull/30).
 - **Command line:** bookport refuses to overwrite the original book when the output points to the same file.
